@@ -1,0 +1,14 @@
+===== ROTACION DE LLAVE =====
+lun 17 ago 2026 21:29:11 UTC
+
+Nueva llave aplicada:
+AuroraLlaveIdentidad2026#ROTADA
+
+Clientes accesibles por API:
+
+Estado de deployments:
+NAME        READY   UP-TO-DATE   AVAILABLE   AGE
+catalog     2/2     2            2           5m
+customers   2/2     2            2           5m
+orders      2/2     2            2           5m
+postgres    1/1     1            1           5m31s

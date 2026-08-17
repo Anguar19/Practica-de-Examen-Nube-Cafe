@@ -1,0 +1,47 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: aurora-seed
+  namespace: aurora
+
+spec:
+  backoffLimit: 3
+
+  template:
+    spec:
+      restartPolicy: OnFailure
+
+      containers:
+        - name: seed
+          image: postgres:16-alpine
+
+          command:
+            - sh
+            - -c
+
+          args:
+            - |
+              until pg_isready -h postgres -U "$POSTGRES_USER"; do
+                sleep 3
+              done
+
+              PGPASSWORD="$POSTGRES_PASSWORD" psql \
+                -h postgres \
+                -U "$POSTGRES_USER" \
+                -d "$POSTGRES_DB" \
+                -v ON_ERROR_STOP=1 \
+                -v enc_key="$ENC_KEY" \
+                -f /seed/seed.sql
+
+          envFrom:
+            - secretRef:
+                name: aurora-db-secret
+
+          volumeMounts:
+            - name: seed
+              mountPath: /seed
+
+      volumes:
+        - name: seed
+          configMap:
+            name: aurora-seed

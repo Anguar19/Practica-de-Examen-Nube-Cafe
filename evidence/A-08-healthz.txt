@@ -1,0 +1,8 @@
+===== CATALOG =====
+{"status":"ok"}
+
+===== CUSTOMERS =====
+{"status":"ok"}
+
+===== ORDERS =====
+{"status":"ok"}

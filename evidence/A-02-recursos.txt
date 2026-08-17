@@ -1,0 +1,33 @@
+NAME                             READY   STATUS      RESTARTS   AGE     IP           NODE          NOMINATED NODE   READINESS GATES
+pod/aurora-seed-kpf67            0/1     Completed   0          4m36s   10.42.0.17   cafe-aurora   <none>           <none>
+pod/catalog-5cb5588f74-jpnhf     1/1     Running     0          104s    10.42.0.18   cafe-aurora   <none>           <none>
+pod/catalog-5cb5588f74-md5tp     1/1     Running     0          90s     10.42.0.23   cafe-aurora   <none>           <none>
+pod/customers-5c696bc6d7-rb98g   1/1     Running     0          90s     10.42.0.22   cafe-aurora   <none>           <none>
+pod/customers-5c696bc6d7-xzg7q   1/1     Running     0          104s    10.42.0.20   cafe-aurora   <none>           <none>
+pod/orders-b4467f7d9-bk925       1/1     Running     0          90s     10.42.0.21   cafe-aurora   <none>           <none>
+pod/orders-b4467f7d9-x7n5j       1/1     Running     0          104s    10.42.0.19   cafe-aurora   <none>           <none>
+pod/postgres-5cb7f74b85-57bj7    1/1     Running     0          6m43s   10.42.0.10   cafe-aurora   <none>           <none>
+
+NAME                TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE     SELECTOR
+service/catalog     ClusterIP   10.43.105.109   <none>        80/TCP     6m13s   app=catalog
+service/customers   ClusterIP   10.43.201.169   <none>        80/TCP     6m12s   app=customers
+service/orders      ClusterIP   10.43.233.180   <none>        80/TCP     6m13s   app=orders
+service/postgres    ClusterIP   10.43.91.230    <none>        5432/TCP   6m44s   app=postgres
+
+NAME                        READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS   IMAGES                 SELECTOR
+deployment.apps/catalog     2/2     2            2           6m13s   catalog      aurora/catalog:1.0     app=catalog
+deployment.apps/customers   2/2     2            2           6m13s   customers    aurora/customers:1.0   app=customers
+deployment.apps/orders      2/2     2            2           6m13s   orders       aurora/orders:1.0      app=orders
+deployment.apps/postgres    1/1     1            1           6m44s   postgres     postgres:16-alpine     app=postgres
+
+NAME                                   DESIRED   CURRENT   READY   AGE     CONTAINERS   IMAGES                 SELECTOR
+replicaset.apps/catalog-5cb5588f74     2         2         2       106s    catalog      aurora/catalog:1.0     app=catalog,pod-template-hash=5cb5588f74
+replicaset.apps/catalog-688f9bff89     0         0         0       6m13s   catalog      aurora/catalog:1.0     app=catalog,pod-template-hash=688f9bff89
+replicaset.apps/customers-5c696bc6d7   2         2         2       105s    customers    aurora/customers:1.0   app=customers,pod-template-hash=5c696bc6d7
+replicaset.apps/customers-654d8f7cd7   0         0         0       6m12s   customers    aurora/customers:1.0   app=customers,pod-template-hash=654d8f7cd7
+replicaset.apps/orders-b4467f7d9       2         2         2       105s    orders       aurora/orders:1.0      app=orders,pod-template-hash=b4467f7d9
+replicaset.apps/orders-d6dbb5b57       0         0         0       6m13s   orders       aurora/orders:1.0      app=orders,pod-template-hash=d6dbb5b57
+replicaset.apps/postgres-5cb7f74b85    1         1         1       6m44s   postgres     postgres:16-alpine     app=postgres,pod-template-hash=5cb7f74b85
+
+NAME                    STATUS     COMPLETIONS   DURATION   AGE     CONTAINERS   IMAGES               SELECTOR
+job.batch/aurora-seed   Complete   1/1           5s         4m38s   seed         postgres:16-alpine   batch.kubernetes.io/controller-uid=324eae4f-1e66-4edf-acfd-745ec579e790

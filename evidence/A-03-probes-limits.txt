@@ -1,0 +1,55 @@
+Name:                   catalog
+Namespace:              aurora
+CreationTimestamp:      Mon, 17 Aug 2026 21:24:11 +0000
+Labels:                 app=catalog
+                        tier=api
+Annotations:            deployment.kubernetes.io/revision: 2
+Selector:               app=catalog
+Replicas:               2 desired | 2 updated | 2 total | 2 available | 0 unavailable
+StrategyType:           RollingUpdate
+MinReadySeconds:        0
+RollingUpdateStrategy:  25% max unavailable, 25% max surge
+Pod Template:
+  Labels:       app=catalog
+                tier=api
+  Annotations:  kubectl.kubernetes.io/restartedAt: 2026-08-17T21:28:38Z
+  Containers:
+   catalog:
+    Image:      aurora/catalog:1.0
+    Port:       3000/TCP
+    Host Port:  0/TCP
+    Limits:
+      cpu:     400m
+      memory:  256Mi
+    Requests:
+      cpu:      50m
+      memory:   96Mi
+    Liveness:   http-get http://:3000/healthz delay=10s timeout=1s period=15s #success=1 #failure=3
+    Readiness:  http-get http://:3000/readyz delay=5s timeout=1s period=10s #success=1 #failure=3
+    Startup:    http-get http://:3000/healthz delay=0s timeout=1s period=3s #success=1 #failure=30
+    Environment:
+      DB_HOST:      <set to the key 'DB_HOST' of config map 'aurora-config'>           Optional: false
+      DB_PORT:      <set to the key 'DB_PORT' of config map 'aurora-config'>           Optional: false
+      DB_NAME:      <set to the key 'POSTGRES_DB' in secret 'aurora-db-secret'>        Optional: false
+      DB_USER:      <set to the key 'POSTGRES_USER' in secret 'aurora-db-secret'>      Optional: false
+      DB_PASSWORD:  <set to the key 'POSTGRES_PASSWORD' in secret 'aurora-db-secret'>  Optional: false
+      ENC_KEY:      <set to the key 'ENC_KEY' in secret 'aurora-db-secret'>            Optional: false
+    Mounts:         <none>
+  Volumes:          <none>
+  Node-Selectors:   <none>
+  Tolerations:      <none>
+Conditions:
+  Type           Status  Reason
+  ----           ------  ------
+  Available      True    MinimumReplicasAvailable
+  Progressing    True    NewReplicaSetAvailable
+OldReplicaSets:  catalog-688f9bff89 (0/0 replicas created)
+NewReplicaSet:   catalog-5cb5588f74 (2/2 replicas created)
+Events:
+  Type    Reason             Age    From                   Message
+  ----    ------             ----   ----                   -------
+  Normal  ScalingReplicaSet  6m13s  deployment-controller  Scaled up replica set catalog-688f9bff89 from 0 to 2
+  Normal  ScalingReplicaSet  106s   deployment-controller  Scaled up replica set catalog-5cb5588f74 from 0 to 1
+  Normal  ScalingReplicaSet  91s    deployment-controller  Scaled down replica set catalog-688f9bff89 from 2 to 1
+  Normal  ScalingReplicaSet  91s    deployment-controller  Scaled up replica set catalog-5cb5588f74 from 1 to 2
+  Normal  ScalingReplicaSet  76s    deployment-controller  Scaled down replica set catalog-688f9bff89 from 1 to 0

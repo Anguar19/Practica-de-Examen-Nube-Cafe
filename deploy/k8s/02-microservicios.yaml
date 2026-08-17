@@ -1,0 +1,351 @@
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalog
+  namespace: aurora
+  labels:
+    app: catalog
+    tier: api
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: catalog
+
+  template:
+    metadata:
+      labels:
+        app: catalog
+        tier: api
+
+    spec:
+      containers:
+
+        - name: catalog
+          image: aurora/catalog:1.0
+          imagePullPolicy: IfNotPresent
+
+          ports:
+            - containerPort: 3000
+
+          env:
+
+            - name: DB_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: aurora-config
+                  key: DB_HOST
+
+            - name: DB_PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: aurora-config
+                  key: DB_PORT
+
+            - name: DB_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: aurora-db-secret
+                  key: POSTGRES_DB
+
+            - name: DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: aurora-db-secret
+                  key: POSTGRES_USER
+
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: aurora-db-secret
+                  key: POSTGRES_PASSWORD
+
+            - name: ENC_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: aurora-db-secret
+                  key: ENC_KEY
+
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "96Mi"
+
+            limits:
+              cpu: "400m"
+              memory: "256Mi"
+
+          startupProbe:
+            httpGet:
+              path: /healthz
+              port: 3000
+            failureThreshold: 30
+            periodSeconds: 3
+
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 3000
+            initialDelaySeconds: 10
+            periodSeconds: 15
+
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: 3000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: catalog
+  namespace: aurora
+
+spec:
+  selector:
+    app: catalog
+
+  ports:
+    - port: 80
+      targetPort: 3000
+
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orders
+  namespace: aurora
+  labels:
+    app: orders
+    tier: api
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: orders
+
+  template:
+    metadata:
+      labels:
+        app: orders
+        tier: api
+
+    spec:
+      containers:
+
+        - name: orders
+          image: aurora/orders:1.0
+          imagePullPolicy: IfNotPresent
+
+          ports:
+            - containerPort: 3000
+
+          env:
+
+            - name: DB_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: aurora-config
+                  key: DB_HOST
+
+            - name: DB_PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: aurora-config
+                  key: DB_PORT
+
+            - name: DB_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: aurora-db-secret
+                  key: POSTGRES_DB
+
+            - name: DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: aurora-db-secret
+                  key: POSTGRES_USER
+
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: aurora-db-secret
+                  key: POSTGRES_PASSWORD
+
+            - name: ENC_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: aurora-db-secret
+                  key: ENC_KEY
+
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "96Mi"
+
+            limits:
+              cpu: "400m"
+              memory: "256Mi"
+
+          startupProbe:
+            httpGet:
+              path: /healthz
+              port: 3000
+            failureThreshold: 30
+            periodSeconds: 3
+
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 3000
+            initialDelaySeconds: 10
+            periodSeconds: 15
+
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: 3000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: orders
+  namespace: aurora
+
+spec:
+  selector:
+    app: orders
+
+  ports:
+    - port: 80
+      targetPort: 3000
+
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: customers
+  namespace: aurora
+  labels:
+    app: customers
+    tier: api
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: customers
+
+  template:
+    metadata:
+      labels:
+        app: customers
+        tier: api
+
+    spec:
+      containers:
+
+        - name: customers
+          image: aurora/customers:1.0
+          imagePullPolicy: IfNotPresent
+
+          ports:
+            - containerPort: 3000
+
+          env:
+
+            - name: DB_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: aurora-config
+                  key: DB_HOST
+
+            - name: DB_PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: aurora-config
+                  key: DB_PORT
+
+            - name: DB_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: aurora-db-secret
+                  key: POSTGRES_DB
+
+            - name: DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: aurora-db-secret
+                  key: POSTGRES_USER
+
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: aurora-db-secret
+                  key: POSTGRES_PASSWORD
+
+            - name: ENC_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: aurora-db-secret
+                  key: ENC_KEY
+
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "96Mi"
+
+            limits:
+              cpu: "400m"
+              memory: "256Mi"
+
+          startupProbe:
+            httpGet:
+              path: /healthz
+              port: 3000
+            failureThreshold: 30
+            periodSeconds: 3
+
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 3000
+            initialDelaySeconds: 10
+            periodSeconds: 15
+
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: 3000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: customers
+  namespace: aurora
+
+spec:
+  selector:
+    app: customers
+
+  ports:
+    - port: 80
+      targetPort: 3000
+

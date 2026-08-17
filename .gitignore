@@ -1,0 +1,8 @@
+node_modules/
+backups/
+*.dump
+*.log
+*.key
+.env
+.env.*
+info-documentacion.txt

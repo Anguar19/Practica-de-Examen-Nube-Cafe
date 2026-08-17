@@ -1,0 +1,30 @@
+================================================
+ 1. IDENTIDAD ALMACENADA CIFRADA
+================================================
+ id |         nombre          |        email        |                                                                     identidad_en_disco                                                                     
+----+-------------------------+---------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------
+  1 | Maria Jose Alfaro Ruiz  | mj.alfaro@correo.cr | c30d04070302103b687856eb533e6ad23c01a08129fcf4245522b3274a388b6e50bc6d7a9a132bbaf76208aa1922e693f707ac2d2ea73d3520afc420cccc3608d7a9bff5c9289fa63fbe4a66d6
+  2 | Carlos Vargas Mora      | c.vargas@correo.cr  | c30d04070302c6fa7150fd677d3976d23c013f5bbbebde9c6e0b9d27f7d517cc9b3a68ea26b592d674ee2aa24707a48e4e7cfb141be076be034d4135fb9d940624c950dfbcc8d496ef388f730f
+  3 | Ana Lucia Rojas Cordero | al.rojas@correo.cr  | c30d0407030248ee3a4a3401b0327ed23c0109525739fdc22da704b291ac83bd7344c38229e6e9700d20a64bf4b6f32c3873e811a40a270424c167a43b8cc1f5cf3c632757d34a681e524b468e
+  4 | Diego Solis Chaves      | d.solis@correo.cr   | c30d04070302354182fe02571a3967d23c01fb4bfaa2b3e25dff1c327438dfa1dc164295bd4631fbec187db934d18b6e2178c95e11599eeafb76b4681c3774818d568f92003e49241e453fa3bc
+  5 | Laura Jimenez Blanco    | l.jimenez@correo.cr | c30d04070302ce8e2af5a6a4f51b65d23c016d087efbec8d6a18fe83e997ae3579ec912c492bed1da5fc309163e72ced72323c52f7c5792e3c55899d79819432a95d2491a7045d805dc96a3d27
+(5 rows)
+
+
+================================================
+ 2. DESCIFRADO CON LLAVE ACTUAL
+================================================
+ id |         nombre          | numero_identidad 
+----+-------------------------+------------------
+  1 | Maria Jose Alfaro Ruiz  | 2-0678-0912
+  2 | Carlos Vargas Mora      | 1-1234-0567
+  3 | Ana Lucia Rojas Cordero | 4-0891-0233
+  4 | Diego Solis Chaves      | 2-0745-0188
+  5 | Laura Jimenez Blanco    | 1-1567-0344
+(5 rows)
+
+
+================================================
+ 3. SECRET USADO POR CUSTOMERS
+================================================
+[{"name":"DB_HOST","valueFrom":{"configMapKeyRef":{"key":"DB_HOST","name":"aurora-config"}}},{"name":"DB_PORT","valueFrom":{"configMapKeyRef":{"key":"DB_PORT","name":"aurora-config"}}},{"name":"DB_NAME","valueFrom":{"secretKeyRef":{"key":"POSTGRES_DB","name":"aurora-db-secret"}}},{"name":"DB_USER","valueFrom":{"secretKeyRef":{"key":"POSTGRES_USER","name":"aurora-db-secret"}}},{"name":"DB_PASSWORD","valueFrom":{"secretKeyRef":{"key":"POSTGRES_PASSWORD","name":"aurora-db-secret"}}},{"name":"ENC_KEY","valueFrom":{"secretKeyRef":{"key":"ENC_KEY","name":"aurora-db-secret"}}}]

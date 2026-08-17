@@ -1,0 +1,13 @@
+PRODUCTOS:
+ productos 
+-----------
+        30
+(1 row)
+
+
+CLIENTES:
+ clientes 
+----------
+       15
+(1 row)
+

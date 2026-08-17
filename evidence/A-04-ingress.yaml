@@ -1,0 +1,42 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"networking.k8s.io/v1","kind":"Ingress","metadata":{"annotations":{},"name":"aurora-ingress","namespace":"aurora"},"spec":{"ingressClassName":"traefik","rules":[{"http":{"paths":[{"backend":{"service":{"name":"catalog","port":{"number":80}}},"path":"/api/catalog","pathType":"Prefix"},{"backend":{"service":{"name":"orders","port":{"number":80}}},"path":"/api/orders","pathType":"Prefix"},{"backend":{"service":{"name":"customers","port":{"number":80}}},"path":"/api/customers","pathType":"Prefix"}]}}]}}
+  creationTimestamp: "2026-08-17T21:24:27Z"
+  generation: 1
+  name: aurora-ingress
+  namespace: aurora
+  resourceVersion: "1107"
+  uid: 724400d2-c863-4ad6-8a62-9e592376a3b9
+spec:
+  ingressClassName: traefik
+  rules:
+  - http:
+      paths:
+      - backend:
+          service:
+            name: catalog
+            port:
+              number: 80
+        path: /api/catalog
+        pathType: Prefix
+      - backend:
+          service:
+            name: orders
+            port:
+              number: 80
+        path: /api/orders
+        pathType: Prefix
+      - backend:
+          service:
+            name: customers
+            port:
+              number: 80
+        path: /api/customers
+        pathType: Prefix
+status:
+  loadBalancer:
+    ingress:
+    - ip: 192.168.50.30
