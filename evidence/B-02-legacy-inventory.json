@@ -1,7 +1,217 @@
-<html>
-<head><title>502 Bad Gateway</title></head>
-<body>
-<center><h1>502 Bad Gateway</h1></center>
-<hr><center>nginx/1.18.0 (Ubuntu)</center>
-</body>
-</html>
+{
+    "origen": "legacy-xampp",
+    "generado": "2026-08-18T01:19:10+00:00",
+    "total": 30,
+    "inventario": [
+        {
+            "sku": "LEG-001",
+            "nombre": "Cafe Aurora Tarrazu 340g",
+            "existencias": 120,
+            "bodega": "CENTRAL",
+            "actualizado": "2026-08-18 01:18:03"
+        },
+        {
+            "sku": "LEG-002",
+            "nombre": "Cafe Aurora Tres Rios 340g",
+            "existencias": 95,
+            "bodega": "CENTRAL",
+            "actualizado": "2026-08-18 01:18:03"
+        },
+        {
+            "sku": "LEG-003",
+            "nombre": "Cafe Aurora Dota Honey 340g",
+            "existencias": 64,
+            "bodega": "CENTRAL",
+            "actualizado": "2026-08-18 01:18:03"
+        },
+        {
+            "sku": "LEG-004",
+            "nombre": "Cafe Aurora Naranjo 340g",
+            "existencias": 80,
+            "bodega": "CENTRAL",
+            "actualizado": "2026-08-18 01:18:03"
+        },
+        {
+            "sku": "LEG-005",
+            "nombre": "Cafe Aurora Descafeinado 340g",
+            "existencias": 60,
+            "bodega": "CENTRAL",
+            "actualizado": "2026-08-18 01:18:03"
+        },
+        {
+            "sku": "LEG-006",
+            "nombre": "Cafe Aurora Espresso 1kg",
+            "existencias": 45,
+            "bodega": "BARRA",
+            "actualizado": "2026-08-18 01:18:03"
+        },
+        {
+            "sku": "LEG-007",
+            "nombre": "Cafe Aurora Molido Fino 250g",
+            "existencias": 150,
+            "bodega": "CENTRAL",
+            "actualizado": "2026-08-18 01:18:03"
+        },
+        {
+            "sku": "LEG-008",
+            "nombre": "Cafe Aurora Molido Medio 250g",
+            "existencias": 145,
+            "bodega": "CENTRAL",
+            "actualizado": "2026-08-18 01:18:03"
+        },
+        {
+            "sku": "LEG-009",
+            "nombre": "Cafe Aurora Grano Entero 1kg",
+            "existencias": 50,
+            "bodega": "CENTRAL",
+            "actualizado": "2026-08-18 01:18:03"
+        },
+        {
+            "sku": "LEG-010",
+            "nombre": "Capsulas Aurora x10",
+            "existencias": 188,
+            "bodega": "CENTRAL",
+            "actualizado": "2026-08-18 01:18:03"
+        },
+        {
+            "sku": "LEG-011",
+            "nombre": "Chorreador de madera",
+            "existencias": 35,
+            "bodega": "TIENDA",
+            "actualizado": "2026-08-18 01:18:03"
+        },
+        {
+            "sku": "LEG-012",
+            "nombre": "Bolsa de tela para chorreador",
+            "existencias": 180,
+            "bodega": "TIENDA",
+            "actualizado": "2026-08-18 01:18:03"
+        },
+        {
+            "sku": "LEG-013",
+            "nombre": "Prensa francesa 600ml",
+            "existencias": 25,
+            "bodega": "TIENDA",
+            "actualizado": "2026-08-18 01:18:03"
+        },
+        {
+            "sku": "LEG-014",
+            "nombre": "Filtro V60 ceramica",
+            "existencias": 30,
+            "bodega": "TIENDA",
+            "actualizado": "2026-08-18 01:18:03"
+        },
+        {
+            "sku": "LEG-015",
+            "nombre": "Filtros de papel V60 x100",
+            "existencias": 120,
+            "bodega": "TIENDA",
+            "actualizado": "2026-08-18 01:18:03"
+        },
+        {
+            "sku": "LEG-016",
+            "nombre": "Aeropress original",
+            "existencias": 15,
+            "bodega": "TIENDA",
+            "actualizado": "2026-08-18 01:18:03"
+        },
+        {
+            "sku": "LEG-017",
+            "nombre": "Molino manual conico",
+            "existencias": 18,
+            "bodega": "TIENDA",
+            "actualizado": "2026-08-18 01:18:03"
+        },
+        {
+            "sku": "LEG-018",
+            "nombre": "Bascula digital 0.1g",
+            "existencias": 22,
+            "bodega": "TIENDA",
+            "actualizado": "2026-08-18 01:18:03"
+        },
+        {
+            "sku": "LEG-019",
+            "nombre": "Termometro de leche",
+            "existencias": 28,
+            "bodega": "BARRA",
+            "actualizado": "2026-08-18 01:18:03"
+        },
+        {
+            "sku": "LEG-020",
+            "nombre": "Jarra para latte 600ml",
+            "existencias": 26,
+            "bodega": "BARRA",
+            "actualizado": "2026-08-18 01:18:03"
+        },
+        {
+            "sku": "LEG-021",
+            "nombre": "Taza Aurora 250ml",
+            "existencias": 90,
+            "bodega": "TIENDA",
+            "actualizado": "2026-08-18 01:18:03"
+        },
+        {
+            "sku": "LEG-022",
+            "nombre": "Taza Aurora 350ml",
+            "existencias": 85,
+            "bodega": "TIENDA",
+            "actualizado": "2026-08-18 01:18:03"
+        },
+        {
+            "sku": "LEG-023",
+            "nombre": "Vaso termico 470ml",
+            "existencias": 40,
+            "bodega": "TIENDA",
+            "actualizado": "2026-08-18 01:18:03"
+        },
+        {
+            "sku": "LEG-024",
+            "nombre": "Set de 4 tazas espresso",
+            "existencias": 20,
+            "bodega": "TIENDA",
+            "actualizado": "2026-08-18 01:18:03"
+        },
+        {
+            "sku": "LEG-025",
+            "nombre": "Sirope de vainilla 750ml",
+            "existencias": 49,
+            "bodega": "BARRA",
+            "actualizado": "2026-08-18 01:18:03"
+        },
+        {
+            "sku": "LEG-026",
+            "nombre": "Sirope de caramelo 750ml",
+            "existencias": 52,
+            "bodega": "BARRA",
+            "actualizado": "2026-08-18 01:18:03"
+        },
+        {
+            "sku": "LEG-027",
+            "nombre": "Chocolate en polvo 500g",
+            "existencias": 48,
+            "bodega": "BARRA",
+            "actualizado": "2026-08-18 01:18:03"
+        },
+        {
+            "sku": "LEG-028",
+            "nombre": "Leche condensada 397g",
+            "existencias": 110,
+            "bodega": "BARRA",
+            "actualizado": "2026-08-18 01:18:03"
+        },
+        {
+            "sku": "LEG-029",
+            "nombre": "Galleta artesanal x6",
+            "existencias": 75,
+            "bodega": "BARRA",
+            "actualizado": "2026-08-18 01:18:03"
+        },
+        {
+            "sku": "LEG-030",
+            "nombre": "Cafe Aurora Leon Cortes 340g",
+            "existencias": 33,
+            "bodega": "CENTRAL",
+            "actualizado": "2026-08-18 01:18:03"
+        }
+    ]
+}

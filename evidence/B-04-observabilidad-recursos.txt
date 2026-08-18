@@ -1,26 +1,26 @@
-NAME                              READY   STATUS    RESTARTS   AGE     IP           NODE         NOMINATED NODE   READINESS GATES
-pod/cadvisor-t4kz7                1/1     Running   0          3m39s   10.42.0.27   cafeboreal   <none>           <none>
-pod/grafana-5f64f86fbd-mc99c      1/1     Running   0          26m     10.42.0.26   cafeboreal   <none>           <none>
-pod/loki-84b9dfdb46-77rqg         1/1     Running   0          26m     10.42.0.24   cafeboreal   <none>           <none>
-pod/prometheus-5d87d84674-qvb4n   1/1     Running   0          26m     10.42.0.23   cafeboreal   <none>           <none>
-pod/promtail-fklcx                1/1     Running   0          26m     10.42.0.25   cafeboreal   <none>           <none>
+NAME                              READY   STATUS    RESTARTS   AGE   IP           NODE          NOMINATED NODE   READINESS GATES
+pod/cadvisor-r455b                1/1     Running   0          65s   10.42.0.26   cafe-aurora   <none>           <none>
+pod/grafana-5f64f86fbd-mmzdx      1/1     Running   0          65s   10.42.0.30   cafe-aurora   <none>           <none>
+pod/loki-84b9dfdb46-jvc42         1/1     Running   0          65s   10.42.0.28   cafe-aurora   <none>           <none>
+pod/prometheus-5d87d84674-t76rn   1/1     Running   0          65s   10.42.0.27   cafe-aurora   <none>           <none>
+pod/promtail-x2cr8                1/1     Running   0          65s   10.42.0.29   cafe-aurora   <none>           <none>
 
 NAME                 TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)          AGE   SELECTOR
-service/cadvisor     ClusterIP   10.43.199.139   <none>        8080/TCP         26m   app=cadvisor
-service/grafana      NodePort    10.43.208.225   <none>        3000:30300/TCP   26m   app=grafana
-service/loki         ClusterIP   10.43.10.157    <none>        3100/TCP         26m   app=loki
-service/prometheus   NodePort    10.43.97.77     <none>        9090:30900/TCP   26m   app=prometheus
+service/cadvisor     ClusterIP   10.43.78.142    <none>        8080/TCP         65s   app=cadvisor
+service/grafana      NodePort    10.43.209.61    <none>        3000:30300/TCP   65s   app=grafana
+service/loki         ClusterIP   10.43.41.90     <none>        3100/TCP         65s   app=loki
+service/prometheus   NodePort    10.43.104.139   <none>        9090:30900/TCP   65s   app=prometheus
 
 NAME                      DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR   AGE   CONTAINERS   IMAGES                             SELECTOR
-daemonset.apps/cadvisor   1         1         1       1            1           <none>          26m   cadvisor     gcr.io/cadvisor/cadvisor:v0.47.2   app=cadvisor
-daemonset.apps/promtail   1         1         1       1            1           <none>          26m   promtail     grafana/promtail:2.9.8             app=promtail
+daemonset.apps/cadvisor   1         1         1       1            1           <none>          65s   cadvisor     gcr.io/cadvisor/cadvisor:v0.47.2   app=cadvisor
+daemonset.apps/promtail   1         1         1       1            1           <none>          65s   promtail     grafana/promtail:2.9.8             app=promtail
 
 NAME                         READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                    SELECTOR
-deployment.apps/grafana      1/1     1            1           26m   grafana      grafana/grafana:10.4.3    app=grafana
-deployment.apps/loki         1/1     1            1           26m   loki         grafana/loki:2.9.8        app=loki
-deployment.apps/prometheus   1/1     1            1           26m   prometheus   prom/prometheus:v2.51.2   app=prometheus
+deployment.apps/grafana      1/1     1            1           65s   grafana      grafana/grafana:10.4.3    app=grafana
+deployment.apps/loki         1/1     1            1           65s   loki         grafana/loki:2.9.8        app=loki
+deployment.apps/prometheus   1/1     1            1           65s   prometheus   prom/prometheus:v2.51.2   app=prometheus
 
 NAME                                    DESIRED   CURRENT   READY   AGE   CONTAINERS   IMAGES                    SELECTOR
-replicaset.apps/grafana-5f64f86fbd      1         1         1       26m   grafana      grafana/grafana:10.4.3    app=grafana,pod-template-hash=5f64f86fbd
-replicaset.apps/loki-84b9dfdb46         1         1         1       26m   loki         grafana/loki:2.9.8        app=loki,pod-template-hash=84b9dfdb46
-replicaset.apps/prometheus-5d87d84674   1         1         1       26m   prometheus   prom/prometheus:v2.51.2   app=prometheus,pod-template-hash=5d87d84674
+replicaset.apps/grafana-5f64f86fbd      1         1         1       65s   grafana      grafana/grafana:10.4.3    app=grafana,pod-template-hash=5f64f86fbd
+replicaset.apps/loki-84b9dfdb46         1         1         1       65s   loki         grafana/loki:2.9.8        app=loki,pod-template-hash=84b9dfdb46
+replicaset.apps/prometheus-5d87d84674   1         1         1       65s   prometheus   prom/prometheus:v2.51.2   app=prometheus,pod-template-hash=5d87d84674

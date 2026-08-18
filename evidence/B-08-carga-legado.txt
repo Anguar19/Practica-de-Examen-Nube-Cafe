@@ -11,7 +11,7 @@ Completed 500 requests
 Finished 500 requests
 
 
-Server Software:        nginx/1.18.0
+Server Software:        nginx
 Server Hostname:        localhost
 Server Port:            443
 SSL/TLS Protocol:       TLSv1.2,ECDHE-RSA-AES256-GCM-SHA384,2048,256
@@ -19,35 +19,34 @@ Server Temp Key:        X25519 253 bits
 TLS Server Name:        localhost
 
 Document Path:          /legacy/inventory
-Document Length:        166 bytes
+Document Length:        6485 bytes
 
 Concurrency Level:      20
-Time taken for tests:   0.061 seconds
+Time taken for tests:   0.125 seconds
 Complete requests:      500
 Failed requests:        0
-Non-2xx responses:      500
 Keep-Alive requests:    500
-Total transferred:      166000 bytes
-HTML transferred:       83000 bytes
-Requests per second:    8165.40 [#/sec] (mean)
-Time per request:       2.449 [ms] (mean)
-Time per request:       0.122 [ms] (mean, across all concurrent requests)
-Transfer rate:          2647.38 [Kbytes/sec] received
+Total transferred:      3433500 bytes
+HTML transferred:       3242500 bytes
+Requests per second:    4006.22 [#/sec] (mean)
+Time per request:       4.992 [ms] (mean)
+Time per request:       0.250 [ms] (mean, across all concurrent requests)
+Transfer rate:          26865.91 [Kbytes/sec] received
 
 Connection Times (ms)
               min  mean[+/-sd] median   max
-Connect:        0    1   5.1      0      27
-Processing:     0    1   1.1      1      25
-Waiting:        0    1   1.1      1      25
-Total:          0    2   5.4      1      29
+Connect:        0    1   3.8      0      22
+Processing:     1    4   1.0      4      20
+Waiting:        1    4   1.0      4      20
+Total:          1    5   3.9      4      26
 
 Percentage of the requests served within a certain time (ms)
-  50%      1
-  66%      1
-  75%      1
-  80%      1
-  90%      2
-  95%      2
-  98%     29
-  99%     29
- 100%     29 (longest request)
+  50%      4
+  66%      4
+  75%      4
+  80%      5
+  90%      5
+  95%      6
+  98%     25
+  99%     25
+ 100%     26 (longest request)

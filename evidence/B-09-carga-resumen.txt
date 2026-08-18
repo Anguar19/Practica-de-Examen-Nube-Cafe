@@ -1,9 +1,9 @@
-RESUMEN DE PRUEBAS DE CARGA — 2026-08-17T22:04:54+00:00
+RESUMEN DE PRUEBAS DE CARGA — 2026-08-18T01:19:09+00:00
 ===========================================================
 PERFIL                                RPS      p95(ms)    MEDIA(ms)   FALLIDAS
-carga-perfil1-nominal             2350.95            8        4.254          0
-carga-perfil2-estres              3669.04           31       13.628          0
-carga-legado                      8165.40            2        2.449          0
+carga-perfil1-nominal              417.85           90       23.932          0
+carga-perfil2-estres               574.55          202       87.025          0
+carga-legado                      4006.22            6        4.992          0
 
 Tasa de error = Failed requests / Complete requests.
 Comparar contra el SLO documentado en docs/05-sla.md (p95 < 300 ms, error < 1%).

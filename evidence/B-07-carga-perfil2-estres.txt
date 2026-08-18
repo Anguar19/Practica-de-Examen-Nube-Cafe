@@ -16,7 +16,7 @@ Completed 2000 requests
 Finished 2000 requests
 
 
-Server Software:        nginx/1.18.0
+Server Software:        nginx
 Server Hostname:        localhost
 Server Port:            443
 SSL/TLS Protocol:       TLSv1.2,ECDHE-RSA-AES256-GCM-SHA384,2048,256
@@ -24,35 +24,34 @@ Server Temp Key:        X25519 253 bits
 TLS Server Name:        localhost
 
 Document Path:          /api/catalog
-Document Length:        20 bytes
+Document Length:        3312 bytes
 
 Concurrency Level:      50
-Time taken for tests:   0.545 seconds
+Time taken for tests:   3.481 seconds
 Complete requests:      2000
 Failed requests:        0
-Non-2xx responses:      2000
 Keep-Alive requests:    2000
-Total transferred:      484000 bytes
-HTML transferred:       40000 bytes
-Requests per second:    3669.04 [#/sec] (mean)
-Time per request:       13.628 [ms] (mean)
-Time per request:       0.273 [ms] (mean, across all concurrent requests)
-Transfer rate:          867.10 [Kbytes/sec] received
+Total transferred:      7404000 bytes
+HTML transferred:       6624000 bytes
+Requests per second:    574.55 [#/sec] (mean)
+Time per request:       87.025 [ms] (mean)
+Time per request:       1.740 [ms] (mean, across all concurrent requests)
+Transfer rate:          2077.13 [Kbytes/sec] received
 
 Connection Times (ms)
               min  mean[+/-sd] median   max
-Connect:        0    2  10.8      0      85
-Processing:     1   12   8.2      9      61
-Waiting:        1   12   8.2      9      61
-Total:          1   13  14.2      9     103
+Connect:        0    1   6.4      0      43
+Processing:     1   84  74.1     86     368
+Waiting:        1   84  74.1     86     368
+Total:          1   85  73.5     87     368
 
 Percentage of the requests served within a certain time (ms)
-  50%      9
-  66%     12
-  75%     15
-  80%     17
-  90%     26
-  95%     31
-  98%     69
-  99%     92
- 100%    103 (longest request)
+  50%     87
+  66%    105
+  75%    124
+  80%    171
+  90%    197
+  95%    202
+  98%    213
+  99%    269
+ 100%    368 (longest request)

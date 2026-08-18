@@ -1,1 +1,23 @@
-parse error: Invalid literal at line 1, column 3
+[
+  {
+    "id": 1,
+    "nombre": "Cafe Aurora Tarrazu 340g",
+    "precio": "6500.00",
+    "stock": 120,
+    "descripcion": "Tueste medio, notas citricas"
+  },
+  {
+    "id": 2,
+    "nombre": "Cafe Aurora Tres Rios 340g",
+    "precio": "6800.00",
+    "stock": 95,
+    "descripcion": "Tueste medio-oscuro, cuerpo alto"
+  },
+  {
+    "id": 3,
+    "nombre": "Cafe Aurora Dota Honey 340g",
+    "precio": "7900.00",
+    "stock": 70,
+    "descripcion": "Proceso honey, dulzor a panela"
+  }
+]

@@ -1,0 +1,11 @@
+[1/4] Conteo ANTES de restaurar:
+ productos=30
+
+[2/4] Restaurando PostgreSQL (pg_restore --clean)...
+[3/4] Restaurando MariaDB legado...
+[4/4] Validacion funcional posterior al restore:
+ productos=30 clientes=15
+
+30
+30
+Restauracion verificada. (RTO objetivo: 2 h)
