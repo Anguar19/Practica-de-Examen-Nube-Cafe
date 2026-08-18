@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cafe Aurora — Panel de operacion</title>
+<style>
+  :root{
+    --hoja:#0F2A24;      /* verde hoja de cafeto */
+    --hoja-claro:#1B4038;
+    --pergamino:#EDE7DA;
+    --miel:#C8A24A;      /* acento: cafe honey */
+    --cereza:#8C2F39;    /* acento de alerta: cereza madura */
+    --tinta:#12100E;
+    --linea:rgba(237,231,218,.16);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--hoja); color:var(--pergamino);
+    font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  header{
+    padding:2.4rem 1.5rem 1.6rem; border-bottom:1px solid var(--linea);
+    max-width:1180px; margin:0 auto;
+  }
+  h1{
+    font:400 clamp(2rem,5vw,3.1rem)/1.05 Georgia,"Times New Roman",serif;
+    margin:0; letter-spacing:-.01em;
+  }
+  h1 em{color:var(--miel); font-style:italic}
+  .eyebrow{
+    font:600 .72rem/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+    letter-spacing:.22em; text-transform:uppercase; color:var(--miel);
+    margin:0 0 .7rem;
+  }
+  .estado{margin:.9rem 0 0; font-size:.9rem; opacity:.8}
+  .estado b{color:var(--miel); font-weight:600}
+  main{max-width:1180px; margin:0 auto; padding:1.5rem}
+  .rejilla{display:grid; gap:1.25rem; grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}
+  section{
+    background:var(--hoja-claro); border:1px solid var(--linea);
+    border-radius:2px; padding:1.25rem;
+  }
+  h2{
+    font:600 .78rem/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+    letter-spacing:.18em; text-transform:uppercase; color:var(--miel);
+    margin:0 0 1rem; padding-bottom:.7rem; border-bottom:1px solid var(--linea);
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  h2 span{color:var(--pergamino); opacity:.55; letter-spacing:.06em}
+  table{width:100%; border-collapse:collapse; font-size:.86rem}
+  th{
+    text-align:left; font:600 .68rem/1 ui-monospace,monospace;
+    letter-spacing:.12em; text-transform:uppercase; opacity:.6;
+    padding:.45rem .4rem; border-bottom:1px solid var(--linea);
+  }
+  td{padding:.5rem .4rem; border-bottom:1px solid rgba(237,231,218,.07)}
+  td.num{text-align:right; font-family:ui-monospace,monospace}
+  .lista{max-height:330px; overflow:auto}
+  label{display:block; font-size:.78rem; opacity:.7; margin:.7rem 0 .25rem}
+  input,select{
+    width:100%; padding:.55rem .65rem; background:rgba(0,0,0,.22);
+    border:1px solid var(--linea); border-radius:2px;
+    color:var(--pergamino); font-size:.9rem; font-family:inherit;
+  }
+  input:focus,select:focus{outline:2px solid var(--miel); outline-offset:1px}
+  button{
+    margin-top:1rem; width:100%; padding:.7rem; cursor:pointer;
+    background:var(--miel); color:var(--tinta); border:0; border-radius:2px;
+    font:600 .8rem/1 ui-monospace,monospace; letter-spacing:.12em; text-transform:uppercase;
+  }
+  button:hover{background:#D9B45E}
+  button:focus-visible{outline:2px solid var(--pergamino); outline-offset:2px}
+  .aviso{margin-top:.8rem; font-size:.84rem; min-height:1.2em}
+  .aviso.ok{color:var(--miel)}
+  .aviso.err{color:#E8909A}
+  .vacio{opacity:.5; font-size:.86rem; padding:.8rem 0}
+  .dif{color:var(--cereza); font-weight:600}
+  footer{
+    max-width:1180px; margin:0 auto; padding:1.5rem;
+    font-size:.76rem; opacity:.5; border-top:1px solid var(--linea);
+  }
+  @media (prefers-reduced-motion:no-preference){
+    section{transition:border-color .2s}
+    section:hover{border-color:rgba(200,162,74,.35)}
+  }
+</style>
+</head>
+<body>
+<header>
+  <p class="eyebrow">Cafe Aurora S.R.L. — ITI-522</p>
+  <h1>Panel de <em>operacion</em></h1>
+  <p class="estado" id="estado">Conectando con los servicios...</p>
+</header>
+
+<main>
+  <div class="rejilla">
+    <section>
+      <h2>Catalogo <span id="c-total">—</span></h2>
+      <div class="lista"><table>
+        <thead><tr><th>#</th><th>Producto</th><th>Precio</th><th>Stock</th></tr></thead>
+        <tbody id="tabla-catalogo"><tr><td colspan="4" class="vacio">Cargando…</td></tr></tbody>
+      </table></div>
+    </section>
+
+    <section>
+      <h2>Clientes <span id="cl-total">—</span></h2>
+      <div class="lista"><table>
+        <thead><tr><th>#</th><th>Nombre</th><th>Identidad</th></tr></thead>
+        <tbody id="tabla-clientes"><tr><td colspan="3" class="vacio">Cargando…</td></tr></tbody>
+      </table></div>
+      <label for="cl-nombre">Nombre</label>
+      <input id="cl-nombre" placeholder="Ana Lucia Rojas">
+      <label for="cl-email">Correo</label>
+      <input id="cl-email" type="email" placeholder="ana@correo.cr">
+      <label for="cl-id">Numero de identidad</label>
+      <input id="cl-id" placeholder="1-1234-0567">
+      <button id="btn-cliente">Registrar cliente</button>
+      <p class="aviso" id="aviso-cliente"></p>
+    </section>
+
+    <section>
+      <h2>Nuevo pedido</h2>
+      <label for="p-cliente">Cliente</label>
+      <select id="p-cliente"></select>
+      <label for="p-producto">Producto</label>
+      <select id="p-producto"></select>
+      <label for="p-cantidad">Cantidad</label>
+      <input id="p-cantidad" type="number" min="1" value="1">
+      <button id="btn-pedido">Crear pedido</button>
+      <p class="aviso" id="aviso-pedido"></p>
+    </section>
+
+    <section>
+      <h2>Inventario legado <span id="l-total">—</span></h2>
+      <p class="estado">Existencias reportadas por el sistema Apache/PHP. En rojo, las que no cuadran con el catalogo.</p>
+      <div class="lista"><table>
+        <thead><tr><th>SKU</th><th>Producto</th><th>Bodega</th><th>Existencias</th></tr></thead>
+        <tbody id="tabla-legado"><tr><td colspan="4" class="vacio">Cargando…</td></tr></tbody>
+      </table></div>
+    </section>
+  </div>
+</main>
+
+<footer>Origen de datos: /api/catalog · /api/customers · /api/orders · /legacy/inventory</footer>
+
+<script>
+const $ = s => document.querySelector(s);
+const colones = n => '₡' + Number(n).toLocaleString('es-CR');
+let catalogo = [], clientes = [];
+
+async function pedir(url, opciones) {
+  const r = await fetch(url, opciones);
+  if (!r.ok) {
+    const cuerpo = await r.json().catch(() => ({}));
+    throw new Error(cuerpo.error || `${url} respondio ${r.status}`);
+  }
+  return r.status === 204 ? null : r.json();
+}
+
+function pintarCatalogo() {
+  $('#c-total').textContent = catalogo.length + ' productos';
+  $('#tabla-catalogo').innerHTML = catalogo.map(p => `
+    <tr><td class="num">${p.id}</td><td>${p.nombre}</td>
+        <td class="num">${colones(p.precio)}</td><td class="num">${p.stock}</td></tr>`).join('');
+  $('#p-producto').innerHTML = catalogo.map(p =>
+    `<option value="${p.id}">${p.nombre} — ${colones(p.precio)}</option>`).join('');
+}
+
+function pintarClientes() {
+  $('#cl-total').textContent = clientes.length + ' registrados';
+  $('#tabla-clientes').innerHTML = clientes.map(c => `
+    <tr><td class="num">${c.id}</td><td>${c.nombre}</td>
+        <td class="num">${c.numero_identidad}</td></tr>`).join('');
+  $('#p-cliente').innerHTML = clientes.map(c =>
+    `<option value="${c.id}">${c.nombre}</option>`).join('');
+}
+
+async function cargarCatalogo()  { catalogo = await pedir('/api/catalog');   pintarCatalogo(); }
+async function cargarClientes()  { clientes = await pedir('/api/customers'); pintarClientes(); }
+
+async function cargarLegado() {
+  const d = await pedir('/legacy/inventory');
+  $('#l-total').textContent = d.total + ' SKU';
+  $('#tabla-legado').innerHTML = d.inventario.map(i => {
+    const enCatalogo = catalogo.find(p => p.nombre === i.nombre);
+    const cuadra = enCatalogo && enCatalogo.stock === i.existencias;
+    return `<tr><td>${i.sku}</td><td>${i.nombre}</td><td>${i.bodega}</td>
+      <td class="num ${cuadra ? '' : 'dif'}">${i.existencias}</td></tr>`;
+  }).join('');
+}
+
+$('#btn-cliente').addEventListener('click', async () => {
+  const aviso = $('#aviso-cliente');
+  try {
+    const nuevo = await pedir('/api/customers', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        nombre: $('#cl-nombre').value.trim(),
+        email: $('#cl-email').value.trim(),
+        numero_identidad: $('#cl-id').value.trim()
+      })
+    });
+    aviso.className = 'aviso ok';
+    aviso.textContent = `Cliente ${nuevo.id} registrado. Identidad guardada cifrada.`;
+    $('#cl-nombre').value = $('#cl-email').value = $('#cl-id').value = '';
+    await cargarClientes();
+  } catch (e) { aviso.className = 'aviso err'; aviso.textContent = e.message; }
+});
+
+$('#btn-pedido').addEventListener('click', async () => {
+  const aviso = $('#aviso-pedido');
+  try {
+    const pedido = await pedir('/api/orders', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        cliente_id: Number($('#p-cliente').value),
+        items: [{ id_catalog: Number($('#p-producto').value),
+                  cantidad: Number($('#p-cantidad').value) }]
+      })
+    });
+    aviso.className = 'aviso ok';
+    aviso.textContent = `Pedido ${pedido.id} creado por ${colones(pedido.total)}.`;
+    await cargarCatalogo();
+  } catch (e) { aviso.className = 'aviso err'; aviso.textContent = e.message; }
+});
+
+(async () => {
+  const fallas = [];
+  for (const [nombre, fn] of [['catalogo', cargarCatalogo], ['clientes', cargarClientes], ['legado', cargarLegado]]) {
+    try { await fn(); } catch (e) { fallas.push(`${nombre}: ${e.message}`); }
+  }
+  $('#estado').innerHTML = fallas.length
+    ? `Servicios con problema — <b>${fallas.join(' · ')}</b>`
+    : `Cluster, legado y proxy HTTPS respondiendo. Ultima carga <b>${new Date().toLocaleTimeString('es-CR')}</b>.`;
+})();
+</script>
+</body>
+</html>

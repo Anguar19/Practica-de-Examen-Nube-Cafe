@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: cadvisor
+  namespace: obs
+  labels: { app: cadvisor }
+spec:
+  selector:
+    matchLabels: { app: cadvisor }
+  template:
+    metadata:
+      labels: { app: cadvisor }
+    spec:
+      hostNetwork: false
+      automountServiceAccountToken: false
+      automountServiceAccountToken: false
+      containers:
+        - name: cadvisor
+          image: gcr.io/cadvisor/cadvisor:v0.47.2
+          args:
+            - --housekeeping_interval=10s
+            - --docker_only=false
+            - --containerd=/run/k3s/containerd/containerd.sock
+            - --store_container_labels=false
+          ports: [{ containerPort: 8080, name: http }]
+          securityContext:
+            privileged: true
+          resources:
+            requests: { cpu: "50m", memory: "128Mi" }
+            limits:   { cpu: "400m", memory: "400Mi" }
+          volumeMounts:
+            - { name: rootfs,     mountPath: /rootfs,        readOnly: true }
+            - { name: var-run,    mountPath: /var/run,       readOnly: true }
+            - { name: sys,        mountPath: /sys,           readOnly: true }
+            - { name: containerd, mountPath: /run/k3s/containerd, readOnly: true }
+            - { name: disk,       mountPath: /dev/disk,      readOnly: true }
+      volumes:
+        - { name: rootfs,     hostPath: { path: / } }
+        - { name: var-run,    hostPath: { path: /var/run } }
+        - { name: sys,        hostPath: { path: /sys } }
+        - { name: containerd, hostPath: { path: /run/k3s/containerd } }
+        - { name: disk,       hostPath: { path: /dev/disk } }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cadvisor
+  namespace: obs
+spec:
+  selector: { app: cadvisor }
+  ports: [{ port: 8080, targetPort: 8080 }]

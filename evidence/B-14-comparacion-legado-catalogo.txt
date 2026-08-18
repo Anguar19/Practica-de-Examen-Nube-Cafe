@@ -1,0 +1,7 @@
+COMPARACION DE EXISTENCIAS: legado vs Catalog API — 2026-08-17T22:04:56+00:00
+===============================================================
+parse error: Invalid numeric literal at line 1, column 7
+parse error: Invalid literal at line 1, column 3
+SKU        PRODUCTO                                   LEGADO   CATALOGO      DELTA
+
+DELTA != 0 o AUSENTE => elemento a resolver en el plan de corte (docs/08-migracion-legado.md).

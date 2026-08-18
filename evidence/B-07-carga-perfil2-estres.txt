@@ -1,0 +1,58 @@
+This is ApacheBench, Version 2.3 <$Revision: 1879490 $>
+Copyright 1996 Adam Twiss, Zeus Technology Ltd, http://www.zeustech.net/
+Licensed to The Apache Software Foundation, http://www.apache.org/
+
+Benchmarking localhost (be patient)
+Completed 200 requests
+Completed 400 requests
+Completed 600 requests
+Completed 800 requests
+Completed 1000 requests
+Completed 1200 requests
+Completed 1400 requests
+Completed 1600 requests
+Completed 1800 requests
+Completed 2000 requests
+Finished 2000 requests
+
+
+Server Software:        nginx/1.18.0
+Server Hostname:        localhost
+Server Port:            443
+SSL/TLS Protocol:       TLSv1.2,ECDHE-RSA-AES256-GCM-SHA384,2048,256
+Server Temp Key:        X25519 253 bits
+TLS Server Name:        localhost
+
+Document Path:          /api/catalog
+Document Length:        20 bytes
+
+Concurrency Level:      50
+Time taken for tests:   0.545 seconds
+Complete requests:      2000
+Failed requests:        0
+Non-2xx responses:      2000
+Keep-Alive requests:    2000
+Total transferred:      484000 bytes
+HTML transferred:       40000 bytes
+Requests per second:    3669.04 [#/sec] (mean)
+Time per request:       13.628 [ms] (mean)
+Time per request:       0.273 [ms] (mean, across all concurrent requests)
+Transfer rate:          867.10 [Kbytes/sec] received
+
+Connection Times (ms)
+              min  mean[+/-sd] median   max
+Connect:        0    2  10.8      0      85
+Processing:     1   12   8.2      9      61
+Waiting:        1   12   8.2      9      61
+Total:          1   13  14.2      9     103
+
+Percentage of the requests served within a certain time (ms)
+  50%      9
+  66%     12
+  75%     15
+  80%     17
+  90%     26
+  95%     31
+  98%     69
+  99%     92
+ 100%    103 (longest request)

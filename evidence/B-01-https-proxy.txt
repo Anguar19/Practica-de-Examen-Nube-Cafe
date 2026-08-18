@@ -1,0 +1,15 @@
+== Redireccion HTTP -> HTTPS ==
+HTTP/1.1 301 Moved Permanently
+Server: nginx/1.18.0 (Ubuntu)
+Date: Mon, 17 Aug 2026 22:04:54 GMT
+Content-Type: text/html
+Content-Length: 178
+
+== Certificado autofirmado ==
+subject=C = CR, O = CafeBoreal, CN = localhost
+issuer=C = CR, O = CafeBoreal, CN = CafeBoreal-CA
+notBefore=Aug 13 21:01:41 2026 GMT
+notAfter=Nov 15 21:01:41 2028 GMT
+
+== Compresion gzip activa ==
+content-encoding: gzip

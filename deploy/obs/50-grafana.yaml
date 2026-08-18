@@ -1,0 +1,138 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana-datasources
+  namespace: obs
+data:
+  datasources.yaml: |
+    apiVersion: 1
+    datasources:
+      - name: Prometheus
+        type: prometheus
+        access: proxy
+        url: http://prometheus.obs.svc.cluster.local:9090
+        isDefault: true
+      - name: Loki
+        type: loki
+        access: proxy
+        url: http://loki.obs.svc.cluster.local:3100
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana-dashboard-provider
+  namespace: obs
+data:
+  provider.yaml: |
+    apiVersion: 1
+    providers:
+      - name: aurora
+        orgId: 1
+        folder: 'Cafe Aurora'
+        type: file
+        disableDeletion: false
+        options:
+          path: /var/lib/grafana/dashboards
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana-dashboard-aurora
+  namespace: obs
+data:
+  aurora.json: |
+    {
+      "uid": "aurora-main",
+      "title": "Cafe Aurora — Salud del cluster",
+      "tags": ["iti-522"],
+      "timezone": "browser",
+      "schemaVersion": 39,
+      "refresh": "30s",
+      "time": { "from": "now-1h", "to": "now" },
+      "panels": [
+        {
+          "id": 1, "type": "timeseries", "title": "CPU por pod (namespace aurora)",
+          "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+          "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+          "targets": [{
+            "expr": "sum(rate(container_cpu_usage_seconds_total{namespace=\"aurora\",container!=\"\",container!=\"POD\"}[2m])) by (pod)",
+            "legendFormat": "{{pod}}", "refId": "A"
+          }],
+          "fieldConfig": { "defaults": { "unit": "percentunit" }, "overrides": [] }
+        },
+        {
+          "id": 2, "type": "timeseries", "title": "Memoria por pod (namespace aurora)",
+          "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+          "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+          "targets": [{
+            "expr": "sum(container_memory_working_set_bytes{namespace=\"aurora\",container!=\"\",container!=\"POD\"}) by (pod)",
+            "legendFormat": "{{pod}}", "refId": "A"
+          }],
+          "fieldConfig": { "defaults": { "unit": "bytes" }, "overrides": [] }
+        },
+        {
+          "id": 3, "type": "timeseries", "title": "Errores HTTP por microservicio (Loki)",
+          "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+          "datasource": { "type": "loki", "uid": "${DS_LOKI}" },
+          "targets": [{
+            "expr": "sum by (app) (count_over_time({namespace=\"aurora\"} | json | status >= 400 [5m]))",
+            "legendFormat": "{{app}}", "refId": "A"
+          }]
+        },
+        {
+          "id": 4, "type": "logs", "title": "Logs de Catalog API (consulta por etiqueta)",
+          "gridPos": { "h": 9, "w": 12, "x": 12, "y": 8 },
+          "datasource": { "type": "loki", "uid": "${DS_LOKI}" },
+          "targets": [{ "expr": "{namespace=\"aurora\", app=\"catalog\"}", "refId": "A" }],
+          "options": { "showTime": true, "sortOrder": "Descending" }
+        }
+      ]
+    }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: grafana
+  namespace: obs
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: grafana }
+  template:
+    metadata:
+      labels: { app: grafana }
+    spec:
+      securityContext:
+        fsGroup: 472
+      containers:
+        - name: grafana
+          image: grafana/grafana:10.4.3
+          ports: [{ containerPort: 3000 }]
+          env:
+            - { name: GF_SECURITY_ADMIN_USER,     value: "admin" }
+            - { name: GF_SECURITY_ADMIN_PASSWORD, value: "aurora2026" }
+            - { name: GF_USERS_ALLOW_SIGN_UP,     value: "false" }
+          resources:
+            requests: { cpu: "100m", memory: "256Mi" }
+            limits:   { cpu: "600m", memory: "640Mi" }
+          readinessProbe:
+            httpGet: { path: /api/health, port: 3000 }
+            initialDelaySeconds: 15
+          volumeMounts:
+            - { name: datasources, mountPath: /etc/grafana/provisioning/datasources }
+            - { name: provider,    mountPath: /etc/grafana/provisioning/dashboards }
+            - { name: dashboard,   mountPath: /var/lib/grafana/dashboards }
+      volumes:
+        - { name: datasources, configMap: { name: grafana-datasources } }
+        - { name: provider,    configMap: { name: grafana-dashboard-provider } }
+        - { name: dashboard,   configMap: { name: grafana-dashboard-aurora } }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: grafana
+  namespace: obs
+spec:
+  type: NodePort
+  selector: { app: grafana }
+  ports: [{ port: 3000, targetPort: 3000, nodePort: 30300 }]

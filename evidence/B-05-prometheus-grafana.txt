@@ -1,0 +1,35 @@
+== Targets de Prometheus ==
+{
+  "job": "cadvisor",
+  "health": "up"
+}
+{
+  "job": "prometheus",
+  "health": "up"
+}
+
+== Metrica de cAdvisor: CPU por pod del namespace aurora ==
+
+== Datasources de Grafana ==
+{
+  "name": "Loki",
+  "type": "loki",
+  "url": "http://loki.obs.svc.cluster.local:3100"
+}
+{
+  "name": "Prometheus",
+  "type": "prometheus",
+  "url": "http://prometheus.obs.svc.cluster.local:9090"
+}
+
+== Dashboard aprovisionado ==
+{
+  "title": "Cafe Aurora",
+  "uid": "dfvhq9mdz8wzkc",
+  "folderTitle": null
+}
+{
+  "title": "Cafe Aurora — Salud del cluster",
+  "uid": "aurora-main",
+  "folderTitle": "Cafe Aurora"
+}
